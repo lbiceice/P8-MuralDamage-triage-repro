@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "Reproducibility package: Candidate damage-space mapping and pre-restoration triage queue for murals (Yongle Palace Chaoyuan Tu case study)"
+type: software
+authors:
+  - family-names: "Liang"
+    given-names: "Bingbing"
+    affiliation: "School of AI Engineering, Guangzhou College of Technology and Business; Faculty of Fine and Applied Arts, Khon Kaen University"
+    orcid: "https://orcid.org/0009-0007-5344-0594"
+version: "1.0.0"
+date-released: "2026-06-17"
+license: MIT
+repository-code: "https://github.com/lbiceice/P8-MuralDamage-triage-repro"
+keywords:
+  - mural conservation
+  - damage spatial mapping
+  - pre-restoration triage
+  - ICOMOS-ISCS
+  - GB/T 30237
+  - vision-language model
+  - reproducibility
+references:
+  - type: data
+    title: "Yongle Palace mural full-grid damage-ontology manifest and human-review-control labels"
+    doi: "10.5281/zenodo.19718760"
+    notes: "Heavy source data deposited separately; read read-only by every script in this package."

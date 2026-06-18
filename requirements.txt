@@ -1,0 +1,12 @@
+# Python dependencies for the P8 damage-triage reproducibility package.
+# Tested with Python 3.10+. Pin versions only if exact reproduction is required;
+# the analyses use stable, long-standing APIs of these libraries.
+
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+
+# NOTE: a CJK font (e.g. Songti / Noto Sans CJK) is NOT required.
+# The submission figures (Fig_PD1/PD2) are regenerated with ENGLISH legends and
+# titles and render with the default DejaVu Sans font shipped with matplotlib.

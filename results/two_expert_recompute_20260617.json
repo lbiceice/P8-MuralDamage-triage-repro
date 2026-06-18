@@ -1,0 +1,296 @@
+{
+  "title": "Two-expert (A=焦花花 / B=王兆龙) IRR + machine-vs-expert severity diagnostics",
+  "cohort": "200-patch human-review control cohort ONLY (NOT full corpus).",
+  "generated": "2026-06-17",
+  "sources": {
+    "expert_A": "EXPERT_A_CSV",
+    "expert_B_json_dir": "EXPERT_B_JSON_DIR",
+    "expert_B_preferred_csv_status": "gold_data_tables/expert_b_all200_input.csv is an INPUT MANIFEST with no labels -> fell back to per-record JSON",
+    "machine_severity": "YONGLE_DATA_ROOT/metadata/step4_manifest.csv :: severity_cn",
+    "machine_D2_D3": "YONGLE_DATA_ROOT/annotations/consensus_labels_s3.csv",
+    "crosswalk": "YONGLE_DATA_ROOT/human_review_control/review_id_to_patch_id_20260524.csv"
+  },
+  "usable_filter": {
+    "unusable_expert_A": [
+      "R0002",
+      "R0022",
+      "R0121",
+      "R0122",
+      "R0132",
+      "R0135",
+      "R0136",
+      "R0143",
+      "R0174"
+    ],
+    "unusable_expert_B": [],
+    "unusable_either_excluded": [
+      "R0002",
+      "R0022",
+      "R0121",
+      "R0122",
+      "R0132",
+      "R0135",
+      "R0136",
+      "R0143",
+      "R0174"
+    ],
+    "note": "rows flagged unusable by EITHER expert are excluded from two-expert agreement; for machine-vs-A and machine-vs-B only that expert's own unusable rows are excluded."
+  },
+  "severity_mapping_table": {
+    "intact": 0,
+    "negligible": 0,
+    "none": 0,
+    "完好": 0,
+    "完整": 0,
+    "保存完好": 0,
+    "mild": 1,
+    "轻微": 1,
+    "轻微损伤": 1,
+    "moderate": 2,
+    "中度": 2,
+    "中等": 2,
+    "中度损伤": 2,
+    "severe": 3,
+    "严重": 3,
+    "严重损伤": 3,
+    "critical": 4,
+    "濒危": 4,
+    "完全损毁": 4
+  },
+  "severity_scale": [
+    "intact",
+    "mild",
+    "moderate",
+    "severe",
+    "critical"
+  ],
+  "primary_class_harmonization": {
+    "人物类": "神祇人物类"
+  },
+  "two_expert_agreement": {
+    "CY_primary_class": {
+      "harmonized": {
+        "n": 186,
+        "exact_agreement": 0.828,
+        "cohen_kappa": 0.6467,
+        "categories": [
+          "场景装饰类",
+          "神祇人物类"
+        ],
+        "A_dist": {
+          "场景装饰类": 108,
+          "神祇人物类": 78
+        },
+        "B_dist": {
+          "场景装饰类": 108,
+          "神祇人物类": 78
+        }
+      },
+      "strict_no_harmonization": {
+        "n": 186,
+        "exact_agreement": 0.8226,
+        "cohen_kappa": 0.639,
+        "categories": [
+          "人物类",
+          "场景装饰类",
+          "神祇人物类"
+        ],
+        "A_dist": {
+          "场景装饰类": 108,
+          "神祇人物类": 78
+        },
+        "B_dist": {
+          "场景装饰类": 108,
+          "神祇人物类": 76,
+          "人物类": 2
+        }
+      },
+      "note": "Expert B controlled-vocab value '人物类' (2 records) harmonized to '神祇人物类' for the primary 'harmonized' result; 'strict' variant keeps them distinct. Records: R0118, R0119"
+    },
+    "severity": {
+      "n": 191,
+      "exact_agreement": 0.7592,
+      "within_1_level": 0.9843,
+      "linear_weighted_kappa": 0.3309,
+      "spearman_rho": 0.3556,
+      "A_dist": {
+        "intact": 27,
+        "mild": 151,
+        "moderate": 4,
+        "severe": 3,
+        "critical": 6
+      },
+      "B_dist": {
+        "intact": 3,
+        "mild": 175,
+        "moderate": 6,
+        "severe": 7,
+        "critical": 0
+      },
+      "mapping": {
+        "intact": 0,
+        "negligible": 0,
+        "none": 0,
+        "完好": 0,
+        "完整": 0,
+        "保存完好": 0,
+        "mild": 1,
+        "轻微": 1,
+        "轻微损伤": 1,
+        "moderate": 2,
+        "中度": 2,
+        "中等": 2,
+        "中度损伤": 2,
+        "severe": 3,
+        "严重": 3,
+        "严重损伤": 3,
+        "critical": 4,
+        "濒危": 4,
+        "完全损毁": 4
+      },
+      "scale": [
+        "intact",
+        "mild",
+        "moderate",
+        "severe",
+        "critical"
+      ]
+    },
+    "D2_label_applicability": {
+      "n": 191,
+      "exact_agreement": 0.8325,
+      "cohen_kappa": 0.5206,
+      "A_present": 26,
+      "B_present": 56,
+      "note": "binary present-vs-none/N-A; Expert vocab '无'/'N/A' -> 0, '有' and any specific item -> 1. Small n for D3 reported honestly."
+    },
+    "D3_label_applicability": {
+      "n": 191,
+      "exact_agreement": 0.9162,
+      "cohen_kappa": 0.5324,
+      "A_present": 19,
+      "B_present": 19,
+      "note": "binary present-vs-none/N-A; Expert vocab '无'/'N/A' -> 0, '有' and any specific item -> 1. Small n for D3 reported honestly."
+    }
+  },
+  "machine_vs_expert_severity": {
+    "vs_expert_A": {
+      "reference": "Expert A alone",
+      "n": 191,
+      "exact_agreement": 0.5183,
+      "within_1_level": 0.9162,
+      "linear_weighted_kappa": 0.1848,
+      "spearman_rho": 0.3519,
+      "machine_higher": 84,
+      "machine_lower": 8,
+      "equal": 99,
+      "mean_machine_minus_expert": 0.466,
+      "machine_severe_or_critical_n": 21,
+      "of_which_expert_confirmed_severe_plus": 7,
+      "high_severity_precision": 0.3333,
+      "machine_dist": {
+        "intact": 0,
+        "mild": 123,
+        "moderate": 47,
+        "severe": 20,
+        "critical": 1
+      },
+      "expert_dist": {
+        "intact": 27,
+        "mild": 151,
+        "moderate": 4,
+        "severe": 3,
+        "critical": 6
+      }
+    },
+    "vs_expert_B": {
+      "reference": "Expert B alone",
+      "n": 200,
+      "exact_agreement": 0.665,
+      "within_1_level": 0.93,
+      "linear_weighted_kappa": 0.3076,
+      "spearman_rho": 0.4694,
+      "machine_higher": 66,
+      "machine_lower": 1,
+      "equal": 133,
+      "mean_machine_minus_expert": 0.395,
+      "machine_severe_or_critical_n": 26,
+      "of_which_expert_confirmed_severe_plus": 8,
+      "high_severity_precision": 0.3077,
+      "machine_dist": {
+        "intact": 0,
+        "mild": 124,
+        "moderate": 50,
+        "severe": 25,
+        "critical": 1
+      },
+      "expert_dist": {
+        "intact": 3,
+        "mild": 179,
+        "moderate": 9,
+        "severe": 9,
+        "critical": 0
+      }
+    },
+    "vs_two_expert_concordant": {
+      "reference": "two-expert concordant subset (NOT adjudicated gold)",
+      "n": 145,
+      "exact_agreement": 0.6483,
+      "within_1_level": 0.9379,
+      "linear_weighted_kappa": 0.0689,
+      "spearman_rho": 0.2329,
+      "machine_higher": 51,
+      "machine_lower": 0,
+      "equal": 94,
+      "mean_machine_minus_expert": 0.4138,
+      "machine_severe_or_critical_n": 11,
+      "of_which_expert_confirmed_severe_plus": 1,
+      "high_severity_precision": 0.0909,
+      "machine_dist": {
+        "intact": 0,
+        "mild": 94,
+        "moderate": 40,
+        "severe": 10,
+        "critical": 1
+      },
+      "expert_dist": {
+        "intact": 0,
+        "mild": 143,
+        "moderate": 1,
+        "severe": 1,
+        "critical": 0
+      },
+      "WARNING": "concordant subset = patches where A and B independently assigned the SAME severity level; a stricter pseudo-reference, NOT an adjudicated gold standard.",
+      "n_concordant_pairs": 145
+    }
+  },
+  "excluded_fields": {
+    "D1_label_fine_identity": "natural vocab vs machine controlled vocab; needs expert-vetted crosswalk.",
+    "D4_label_disease_type": "type semantics differ across vocabularies; only its 5-level severity proxy (via severity_label) is compared.",
+    "D5_label_spatial_fine": "too sparse / divergent vocab. Expert A: 188/200 = N/A (only 12 filled). Expert B uses 队伍区/仪仗区/云气区/N/A. No shared scale -> EXCLUDED, not guessed.",
+    "P1-P4,R1,CY_secondary/tertiary": "free / natural vocabulary, not directly comparable; excluded."
+  },
+  "integrity_flags": {
+    "unmapped": {
+      "severity_two_expert": [],
+      "machine_severity": []
+    },
+    "harmonized_primary_records": [
+      {
+        "review_id": "R0118",
+        "expert": "B",
+        "raw": "人物类",
+        "mapped_to": "神祇人物类",
+        "expert_A_value": "神祇人物类"
+      },
+      {
+        "review_id": "R0119",
+        "expert": "B",
+        "raw": "人物类",
+        "mapped_to": "神祇人物类",
+        "expert_A_value": "场景装饰类"
+      }
+    ],
+    "notes": []
+  }
+}

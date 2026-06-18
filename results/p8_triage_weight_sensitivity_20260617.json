@@ -1,0 +1,44 @@
+{
+  "analysis": "P8 triage-weight sensitivity (Kendall tau-b + top-K stability)",
+  "data_source": "YONGLE_DATA_ROOT/metadata/step4_manifest.csv",
+  "n_patches": 7455,
+  "formula": "review_priority = area_pct * w(severity)",
+  "nominal_weights": {
+    "intact": 0.0,
+    "mild": 0.02,
+    "moderate": 0.05,
+    "severe": 0.08,
+    "critical": 0.1
+  },
+  "perturbation": "independent uniform +/-50% per weight",
+  "seed": 20260617,
+  "n_replicates": 100,
+  "formula_reproduces_released_queue": true,
+  "formula_max_abs_diff_vs_released": 8.881784197001252e-16,
+  "severity_counts": {
+    "intact": 27,
+    "mild": 5590,
+    "moderate": 1728,
+    "severe": 109,
+    "critical": 1
+  },
+  "kendall_tau_b": {
+    "mean": 0.9790232756452961,
+    "std": 0.017754178310514207,
+    "min": 0.8803251187606137,
+    "max": 0.9984140933319037,
+    "p2_5": 0.9376138417683649,
+    "p97_5": 0.9977897344721087,
+    "median": 0.9819108598619642
+  },
+  "top100_retention": {
+    "mean": 0.7160999999999998,
+    "min": 0.28,
+    "max": 1.0,
+    "p2_5": 0.28,
+    "p97_5": 0.99,
+    "k": 100
+  },
+  "interpretation_threshold": "tau_b mean > 0.8 => queue robust to weight choice",
+  "robust": true
+}

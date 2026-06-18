@@ -1,0 +1,54 @@
+{
+  "note": "RECOMPUTED against GENUINE human expert-B (expert_b_raw_records, published Zenodo human_review_control). Replaces values computed from the Qwen-contaminated master_review_200ok.csv. Only severity + D2/D3 applicability are cleanly comparable (shared scale/binary); D1/D4-type/D5 fine labels use the expert's natural vocabulary and are NOT compared (crosswalk needed).",
+  "genuine_source": "human_review_control/expert_b_raw_records_20260522.csv",
+  "P8_severity_machine_vs_genuine_human": {
+    "n_usable_paired": 200,
+    "machine_severity_dist": {
+      "1": 124,
+      "3": 25,
+      "2": 50,
+      "4": 1
+    },
+    "human_severity_dist": {
+      "1": 179,
+      "3": 9,
+      "2": 9,
+      "0": 3
+    },
+    "exact_agreement": 0.665,
+    "within_1_level_agreement": 0.93,
+    "linear_weighted_kappa": 0.3076,
+    "spearman_rho": 0.4694,
+    "directional_bias": {
+      "machine_higher": 66,
+      "machine_lower": 1,
+      "equal": 133,
+      "mean_machine_minus_human": 0.395
+    },
+    "machine_high_severity": {
+      "machine_severe_or_critical_n": 26,
+      "of_which_human_also_severe_plus": 8,
+      "precision": 0.3077
+    }
+  },
+  "P001_D2_D3_applicability_machine_vs_genuine_human": {
+    "D2": {
+      "n": 200,
+      "exact_agreement": 0.82,
+      "cohen_kappa_applicability": 0.5767,
+      "machine_present": 66,
+      "human_present": 56
+    },
+    "D3": {
+      "n": 200,
+      "exact_agreement": 0.675,
+      "cohen_kappa_applicability": 0.2188,
+      "machine_present": 79,
+      "human_present": 20
+    }
+  },
+  "CONTAMINATED_old_values_for_reference": {
+    "P8_severity": "(from p8_expert_severity_validation.json, used Qwen master): exact 0.665, within1 0.955, weighted_kappa 0.365, rho 0.483, machine_high_precision 0.1538",
+    "P001_partial": "(from p001_expert_partial_validation.json, used Qwen master): D5 exact 0.605/kappa 0.4325; D4 exact 0.33/wk 0.1879; D2 applic 0.785/k 0.4755; D3 0.655/k 0.1492"
+  }
+}
